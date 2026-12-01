@@ -330,7 +330,7 @@
         <h1>اطلب خدمتك المنزلية <span class="hl">بضغطة زر</span></h1>
         <p class="lead">تطبيق Done يربطك بأمهر المهنيين في محافظتك: كهربائي، نجار، سمكري، دهان والمزيد. احجز، تواصل، وقيّم بكل سهولة وأمان.</p>
         <div class="hero-actions">
-          <a href="https://github.com/yamenrusli577-hue/done-app-download/releases/latest/download/app-release.apk" class="btn btn-primary btn-lg" download>
+          <a href="/download" class="btn btn-primary btn-lg">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             تحميل التطبيق الآن
           </a>
@@ -552,11 +552,12 @@
       <div class="cta-logo"><img src="logo.png" alt="شعار تطبيق Done" width="96" height="96"></div>
       <h2>جاهز لتجربة Done؟</h2>
       <p>حمّل التطبيق الآن وابدأ في طلب خدماتك المنزلية بكل سهولة.</p>
-      <a href="https://github.com/yamenrusli577-hue/done-app-download/releases/latest/download/app-release.apk" class="btn btn-primary btn-lg" download>
+      <a href="/download" class="btn btn-primary btn-lg">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         تحميل ملف APK
       </a>
-      <div class="cta-meta">الإصدار 1.0.2 · لأجهزة أندرويد · مجاني</div>
+      <div class="cta-meta">الإصدار 1.0.2 · لأجهزة أندرويد · الحجم 66 ميغابايت · مجاني</div>
+      <div class="cta-meta">لم يبدأ التحميل؟ <a href="https://github.com/yamenrusli577-hue/done-app-download/releases/latest/download/app-release.apk" style="text-decoration:underline">جرّب الرابط البديل</a></div>
     </div>
   </section>
 
@@ -593,7 +594,22 @@
     </div>
   </footer>
 
+  <!-- تنبيه المتصفح الداخلي (واتساب، فيسبوك، تيليغرام...) -->
+  <div id="inapp-note" role="alert" style="display:none;position:fixed;inset-inline:12px;bottom:12px;z-index:200;background:#1F2433;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.3);font-size:15px;line-height:1.6">
+    <b style="color:#F68B1F">تنبيه:</b> أنت تفتح الموقع من داخل تطبيق آخر وقد لا يعمل التحميل.
+    اضغط على النقاط الثلاث <b>⋮</b> ثم اختر <b>«فتح في Chrome»</b> أو «فتح في المتصفح».
+    <button type="button" onclick="this.parentElement.style.display='none'" style="display:block;margin-top:8px;background:#F68B1F;color:#fff;border:0;border-radius:10px;padding:6px 14px;font-family:inherit;font-weight:700">حسناً</button>
+  </div>
+
   <script>
+    // كشف المتصفحات الداخلية التي لا تدعم تنزيل الملفات
+    (function () {
+      var ua = navigator.userAgent || '';
+      var inApp = /FBAN|FBAV|FB_IAB|Instagram|Telegram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|Messenger/i.test(ua)
+        || (/Android/i.test(ua) && /; wv\)/.test(ua));
+      if (inApp) document.getElementById('inapp-note').style.display = 'block';
+    })();
+
     // ظل لشريط التنقل عند التمرير
     const nav = document.getElementById('navbar');
     const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
