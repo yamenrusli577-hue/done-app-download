@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق Done - خدمات منزلية بضغطة زر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2C6FAC;
+            --secondary: #F68B1F;
+            --dark: #2D3142;
+            --light: #F8F9FA;
+            --white: #ffffff;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .logo-text span {
+            color: var(--secondary);
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            margin-right: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* القسم الرئيسي (Hero) */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 8%;
+            background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+        }
+        .hero-text {
+            flex: 1;
+            max-width: 50%;
+        }
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero-text p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--secondary);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(246, 139, 31, 0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+        .download-btn:hover {
+            transform: translateY(-3px);
+            background-color: #e07b12;
+        }
+        .download-btn svg {
+            width: 24px;
+            height: 24px;
+            margin-left: 10px;
+        }
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .hero-image img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        /* قسم الميزات */
+        .features {
+            padding: 80px 8%;
+            text-align: center;
+            background: var(--white);
+        }
+        .features h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 50px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 20px;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(44, 111, 172, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+        }
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .feature-card p {
+            color: #777;
+            font-size: 15px;
+        }
+
+        /* قسم التحميل النهائي */
+        .cta-section {
+            padding: 80px 8%;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, #1e4e7b 100%);
+            color: white;
+        }
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        .cta-section .download-btn {
+            background-color: var(--secondary);
+        }
+
+        /* التذييل */
+        footer {
+            background: var(--dark);
+            color: #aaa;
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+        }
+
+        /* التجاوب مع الجوال */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 5%;
+            }
+            .hero-text {
+                max-width: 100%;
+                margin-bottom: 40px;
+            }
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="logo-text">Done</span></div>
+        <div class="nav-links">
+            <a href="#features">المميزات</a>
+            <a href="#download">تحميل التطبيق</a>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>اطلب خدمتك المنزلية بضغطة زر</h1>
+            <p>تطبيق Done يربطك بأمهر المهنيين (كهربائي، سباك، نجار، والمزيد) في محافظتك. احجز، تواصل، وقيّم بكل سهولة وأمان.</p>
+            <a href="https://github.com/yamenrusli577-hue/done-app-download/releases/latest/download/app-release.apk" class="download-btn" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                تحميل التطبيق الآن
+            </a>
+        </div>
+        <div class="hero-image">
+            <!-- يمكنك استبدال هذا الرابط بصورة حقيقية للتطبيق -->
+            <img src="https://via.placeholder.com/350x700/2C6FAC/FFFFFF?text=Done+App+Screenshot" alt="لقطة من تطبيق Done">
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="features" id="features">
+        <h2>لماذا تختار Done؟</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✓</div>
+                <h3>مهنيون موثوقون</h3>
+                <p>نخبة من أمهر الحرفيين في مختلف التخصصات جاهزون لخدمتك.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>تواصل مباشر</h3>
+                <p>محادثة فورية مع المهني لتوضيح التفاصيل والاتفاق على السعر.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>حسب محافظتك</h3>
+                <p>اعثر على المهنيين الأقرب إليك وفي نفس المحافظة بسهولة.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>تقييمات حقيقية</h3>
+                <p>اختر المهني بناءً على تقييمات وآراء العملاء السابقين.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التحميل النهائي -->
+    <section class="cta-section" id="download">
+        <h2>جاهز لتجربة Done؟</h2>
+        <p>حمل التطبيق الآن وابدأ في طلب خدماتك المنزلية بكل سهولة.</p>
+        <a href="https://github.com/yamenrusli577-hue/done-app-download/releases/latest/download/app-release.apk" class="download-btn" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            تحميل ملف APK
+        </a>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <p>© جميع الحقوق محفوظة لتطبيق Done</p>
+    </footer>
+
+</body>
+</html>
